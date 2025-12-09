@@ -18,26 +18,28 @@ import matplotlib.pyplot as plt
 #  loading data from the csv file
 data = pd.read_csv("leeds-centre-air-quality.csv")
 
+# print(data.columns)
+
 #making sure there are no spaces in column names
 clean_columns = []
 for i in data.columns:
     clean_columns.append(i.strip().lower())
 data.columns = clean_columns
 
-# change the date column into a datetime format so it plots properly
+# i am changing the date column to a datetime format plots
 data['date'] = pd.to_datetime(data['date'], dayfirst=True)
 
-# work out the average for the four readings by adding them and dividing by four
+#workingout the average of the readings by the sum/4
 data['avg_pollution'] = (data['pm25'] + data['pm10'] + data['o3'] + data['no2']) / 4
 
-# make the graph for date against average pollution
+# making/plotting grapgh for date/ avg pollution
 plt.figure(figsize=(10, 5))
 plt.plot(data['date'], data['avg_pollution'])
 
-# add labels and the title with my name
+ 
 plt.xlabel("date")
-plt.ylabel("average pollution")
-plt.title("leeds air quality average – connor cahill")
+plt.ylabel("average ")
+plt.title("air quality grapgh by connor cahill")
 
 plt.tight_layout()
 plt.show()
